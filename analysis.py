@@ -100,19 +100,40 @@ def create_simulation(income: float, donation: float = 0, state: str = "NY") -> 
     return Simulation(situation=situation)
 
 
+def calculate_salt_cap(income: float) -> float:
+    """Calculate the OBBBA SALT cap for a given income.
+
+    The SALT cap is:
+    - $40,000 for income below $500,000
+    - Phases out by $3,000 per $10,000 of income above $500,000
+    - $10,000 floor for income above ~$600,000
+    """
+    if income <= 500000:
+        return 40000
+    elif income >= 600000:
+        return 10000
+    else:
+        # Phase-out: reduce by $3,000 per $10,000 excess
+        excess = income - 500000
+        reduction = (excess / 10000) * 3000
+        return max(10000, 40000 - reduction)
+
+
 def calculate_salt_cap_by_income(
     incomes: np.ndarray, state: str = "NY"
 ) -> pd.DataFrame:
-    """Calculate the effective SALT cap at different income levels."""
+    """Calculate the SALT cap at different income levels."""
     results = []
     for income in incomes:
         sim = create_simulation(income, 0, state)
-        salt = sim.calculate("salt_deduction", 2025)[0]
+        salt_deduction = sim.calculate("salt_deduction", 2025)[0]
         state_tax = sim.calculate("state_income_tax", 2025)[0]
         uncapped_salt = sim.calculate("state_and_local_sales_or_income_tax", 2025)[0]
+        salt_cap = calculate_salt_cap(income)
         results.append({
             "income": income,
-            "salt_deduction": salt,
+            "salt_cap": salt_cap,  # The actual cap (what we want to show)
+            "salt_deduction": salt_deduction,  # What's actually claimed
             "state_tax": state_tax,
             "uncapped_salt": uncapped_salt,
         })
@@ -161,14 +182,14 @@ def create_salt_cap_chart(df: pd.DataFrame) -> go.Figure:
     """Create chart showing SALT cap by income."""
     fig = go.Figure()
 
-    # SALT deduction line
+    # SALT cap line (the actual cap, not what's claimed)
     fig.add_trace(go.Scatter(
         x=df["income"],
-        y=df["salt_deduction"],
+        y=df["salt_cap"],
         mode="lines",
-        name="SALT Deduction (Capped)",
+        name="SALT Cap",
         line=dict(color=TEAL_500, width=3),
-        hovertemplate="Income: $%{x:,.0f}<br>SALT Deduction: $%{y:,.0f}<extra></extra>",
+        hovertemplate="Income: $%{x:,.0f}<br>SALT Cap: $%{y:,.0f}<extra></extra>",
     ))
 
     # Add phase-out region annotation
@@ -440,7 +461,7 @@ def create_combined_chart(salt_df: pd.DataFrame, benefit_df: pd.DataFrame, donat
     # SALT cap
     fig.add_trace(go.Scatter(
         x=salt_df["income"],
-        y=salt_df["salt_deduction"],
+        y=salt_df["salt_cap"],
         mode="lines",
         name="SALT Cap",
         line=dict(color=TEAL_500, width=3),
@@ -485,15 +506,30 @@ def create_combined_chart(salt_df: pd.DataFrame, benefit_df: pd.DataFrame, donat
 
 
 def save_chart_html(fig: go.Figure, filename: str, output_dir: str = "docs"):
-    """Save a Plotly figure as a standalone HTML file."""
+    """Save a Plotly figure as a standalone HTML file with Inter font loaded."""
     os.makedirs(output_dir, exist_ok=True)
     filepath = os.path.join(output_dir, filename)
+
+    # Write HTML with Plotly
     fig.write_html(
         filepath,
         include_plotlyjs="cdn",
         full_html=True,
         config={"displayModeBar": False, "responsive": True},
     )
+
+    # Inject Inter font from Google Fonts into the <head>
+    with open(filepath, "r") as f:
+        html = f.read()
+
+    font_link = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
+
+    # Insert after <head>
+    html = html.replace("<head>", f"<head>\n{font_link}")
+
+    with open(filepath, "w") as f:
+        f.write(html)
+
     print(f"Saved: {filepath}")
 
 
