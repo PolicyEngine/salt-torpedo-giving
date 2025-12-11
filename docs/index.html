@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALT Torpedo and Charitable Giving Incentives | PolicyEngine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #000000;
+            background: #FFFFFF;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .logo {
+            height: 40px;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.25rem;
+            color: #6B7280;
+            font-weight: 400;
+        }
+        .key-finding {
+            background: #E6FFFA;
+            border-left: 4px solid #319795;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .key-finding h2 {
+            color: #1D4044;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .key-finding p {
+            color: #285E61;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .chart-card {
+            background: #F9FAFB;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .chart-card h3 {
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #344054;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .chart-card a {
+            display: block;
+            padding: 1rem;
+            text-decoration: none;
+        }
+        .chart-card iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 8px;
+        }
+        .view-full {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #319795;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0 1rem 1rem;
+            transition: background 0.2s;
+        }
+        .view-full:hover {
+            background: #285E61;
+        }
+        .explanation {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: #F5F9FF;
+            border-radius: 12px;
+        }
+        .explanation h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1D4044;
+        }
+        .explanation ul {
+            margin-left: 1.5rem;
+        }
+        .explanation li {
+            margin-bottom: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        th {
+            background: #F9FAFB;
+            font-weight: 600;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #E2E8F0;
+            margin-top: 3rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+        footer a {
+            color: #319795;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://raw.githubusercontent.com/PolicyEngine/policyengine-app/master/src/images/logos/policyengine/teal.png" alt="PolicyEngine" class="logo">
+            <h1>The SALT Torpedo and Charitable Giving</h1>
+            <p class="subtitle">How the SALT cap phase-out creates counterintuitive incentives for donors</p>
+        </header>
+
+        <div class="key-finding">
+            <h2>Key Finding</h2>
+            <p>A person earning $700,000 pays <strong>$1,930 more</strong> (after tax savings) for a $10,000 donation than someone earning $300,000. The SALT cap phase-out pushes high earners to the standard deduction, reducing their charitable giving incentive.</p>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Net Cost of a $10,000 Donation</h3>
+                <iframe src="net_cost.html"></iframe>
+                <a href="net_cost.html" class="view-full">View Full Chart</a>
+            </div>
+            <div class="chart-card">
+                <h3>SALT Deduction Cap by Income</h3>
+                <iframe src="salt_cap.html"></iframe>
+                <a href="salt_cap.html" class="view-full">View Full Chart</a>
+            </div>
+            <div class="chart-card">
+                <h3>Effective Giving Incentive Rate</h3>
+                <iframe src="effective_rate.html"></iframe>
+                <a href="effective_rate.html" class="view-full">View Full Chart</a>
+            </div>
+            <div class="chart-card">
+                <h3>Tax Savings from $10,000 Donation</h3>
+                <iframe src="giving_benefit.html"></iframe>
+                <a href="giving_benefit.html" class="view-full">View Full Chart</a>
+            </div>
+        </div>
+
+        <div class="explanation">
+            <h2>Why This Happens</h2>
+            <p>The One Big Beautiful Bill Act (OBBBA) raised the SALT deduction cap from $10,000 to $40,000 for 2025, but this higher cap phases out for high earners:</p>
+
+            <table>
+                <tr>
+                    <th>Income</th>
+                    <th>SALT Cap</th>
+                </tr>
+                <tr>
+                    <td>Below $500,000</td>
+                    <td>$40,000</td>
+                </tr>
+                <tr>
+                    <td>$500,000 - $600,000</td>
+                    <td>Phase-out (30% per $10k excess)</td>
+                </tr>
+                <tr>
+                    <td>Above $600,000</td>
+                    <td>$10,000 (floor)</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">The Mechanism</h3>
+            <ul>
+                <li><strong>$300k earner:</strong> SALT cap is high enough to make itemizing worthwhile. Full $10k donation adds to itemized deductions → 35% tax savings.</li>
+                <li><strong>$700k earner:</strong> SALT cap phases down to $10k, making standard deduction ($15,750) better. Donating $10k switches them to itemizing, but they only gain $4,250 in extra deductions ($20k itemized vs $15,750 standard) → 16% effective rate.</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Analysis by <a href="https://policyengine.org">PolicyEngine</a> using <a href="https://github.com/PolicyEngine/policyengine-us">PolicyEngine-US</a></p>
+            <p style="margin-top: 0.5rem;"><a href="https://github.com/PolicyEngine/salt-torpedo-giving">View source on GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>
